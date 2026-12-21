@@ -1,0 +1,32 @@
+[
+  {
+    "name": "Maruti Swift",
+    "type": "Car",
+    "seats": "5",
+    "price_per_day": "1500"
+  },
+  {
+    "name": "Hyundai Creta",
+    "type": "SUV",
+    "seats": "5",
+    "price_per_day": "2800"
+  },
+  {
+    "name": "Toyota Innova",
+    "type": "MUV",
+    "seats": "7",
+    "price_per_day": "3500"
+  },
+  {
+    "name": "Honda Activa",
+    "type": "Scooter",
+    "seats": "2",
+    "price_per_day": "400"
+  },
+  {
+    "name": "Royal Enfield Classic 350",
+    "type": "Bike",
+    "seats": "2",
+    "price_per_day": "900"
+  }
+]
