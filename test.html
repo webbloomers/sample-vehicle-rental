@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Vehicle data test</title>
+  </head>
+  <body>
+    <h1>Vehicle data test</h1>
+    <ul id="list"></ul>
+    <script src="js/vehicles.js"></script>
+    <script>
+      const list = document.getElementById("list");
+      loadVehicles()
+        .then((vehicles) => {
+          vehicles.forEach((v) => {
+            const item = document.createElement("li");
+            item.textContent = `${v.name} (${v.type}), ${v.seats} seats, ₹${v.price_per_day}/day`;
+            list.appendChild(item);
+          });
+        })
+        .catch((error) => {
+          list.textContent = error.message;
+        });
+    </script>
+  </body>
+</html>
