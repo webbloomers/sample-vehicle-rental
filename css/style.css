@@ -1,0 +1,26 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--grey);
+  background: var(--white);
+}
+
+h1, h2, h3, button {
+  font-family: var(--font-heading);
+  color: var(--ink);
+}
+
+.btn {
+  background: var(--yellow);
+  color: var(--ink);
+  padding: 12px 24px;
+  border: none;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+}
