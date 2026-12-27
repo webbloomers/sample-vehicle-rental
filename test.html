@@ -15,7 +15,15 @@
           vehicles.forEach((v) => {
             const item = document.createElement("li");
             item.textContent = `${v.name} (${v.type}), ${v.seats} seats, ₹${v.price_per_day}/day`;
-            list.appendChild(item);
+                        const wa = document.createElement("a");
+            wa.href = whatsappLink(v);
+            wa.target = "_blank";
+            wa.textContent = "WhatsApp";
+            const call = document.createElement("a");
+            call.href = callLink();
+            call.textContent = "Call";
+            item.append(" | ", wa, " | ", call);
+          list.appendChild(item);
           });
         })
         .catch((error) => {
