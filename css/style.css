@@ -62,3 +62,34 @@ h1, h2, h3, button {
   .footer-inner { grid-template-columns: 1fr; }
   .hero { padding: 56px 0; }
 }
+.section { padding: 56px 20px; }
+.section h1, .section h2 { margin-bottom: 8px; }
+.sub { margin-bottom: 24px; }
+.alt { background: var(--yellow-soft); }
+.btn-dark { background: var(--ink); color: var(--white); }
+.filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 24px; }
+.chip { padding: 8px 18px; border-radius: 999px; border: 2px solid var(--ink); background: var(--white); font-weight: 600; cursor: pointer; }
+.chip.active { background: var(--yellow); }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 24px; }
+.card { background: var(--white); border: 1px solid #ddd; border-radius: 14px; overflow: hidden; cursor: pointer; transition: transform .2s, box-shadow .2s; }
+.card:hover { transform: translateY(-4px); box-shadow: 0 8px 20px rgba(0,0,0,.12); }
+.card img { width: 100%; height: 180px; object-fit: cover; background: var(--yellow-soft); }
+.card-body { padding: 16px; }
+.card-body h3 { margin: 6px 0; }
+.card .price { color: var(--ink); }
+.card .meta { font-size: .9rem; margin: 4px 0 12px; }
+.tag { background: var(--yellow-soft); color: var(--ink); font-size: .75rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; }
+dialog { border: none; border-radius: 16px; padding: 0; width: min(92vw, 520px); max-height: 90vh; }
+dialog::backdrop { background: rgba(0,0,0,.6); }
+.panel-inner { padding: 20px; position: relative; }
+.panel-inner img { width: 100%; height: 220px; object-fit: cover; border-radius: 10px; margin-bottom: 12px; }
+.panel-inner h2 { margin: 8px 0; }
+.close { position: absolute; top: 28px; right: 28px; width: 34px; height: 34px; border-radius: 50%; border: none; background: var(--yellow); font-weight: 700; cursor: pointer; }
+.specs { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 16px 0; }
+.specs li { background: var(--yellow-soft); padding: 10px; border-radius: 8px; }
+.specs span { display: block; font-size: .8rem; }
+.specs strong { color: var(--ink); }
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px; margin-top: 20px; }
+.steps span { display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--yellow); color: var(--ink); font-weight: 700; margin-bottom: 8px; }
+.noimg { height: 180px; display: grid; place-items: center; background: var(--yellow); color: var(--ink); font: 700 1.4rem var(--font-heading); }
+.card .btn { margin-top: 12px; }
