@@ -16,9 +16,13 @@ async function initLayout() {
   document.querySelectorAll("[data-call]").forEach(a => a.href = `tel:${s.phone}`);
 
   // highlight the current page
-  const page = location.pathname.split("/").pop() || "index.html";
-  document.querySelectorAll(".nav-links a").forEach(a => {
-    if (a.getAttribute("href") === page) a.classList.add("active");
+   const clean = p => (p.split("/").pop() || "index").replace(".html", "") || "index";
+  const current = clean(location.pathname);
+  document.querySelectorAll(".nav-links a:not(.btn)").forEach(a => {
+    if (clean(a.getAttribute("href")) === current) {
+      a.classList.add("active");
+      a.setAttribute("aria-current", "page");
+    }
   });
 
   // mobile menu

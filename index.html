@@ -4,26 +4,80 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Ride & Drive | Car, Scooty & Bike Rental</title>
+  <meta name="description" content="PASTE S's META DESCRIPTION FOR THIS PAGE">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%23FFC800%22/><text x=%2250%22 y=%2272%22 font-size=%2270%22 font-weight=%22bold%22 text-anchor=%22middle%22 fill=%22%23141414%22>R</text></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<div class="hero-bg">
+  <img src="images/hero/highway-bg.webp"
+       srcset="images/hero/highway-small.webp 800w, images/hero/highway-bg.webp 1600w"
+       sizes="100vw" alt="" width="1600" height="900"
+       fetchpriority="high" decoding="async">
+</div>
   <link rel="stylesheet" href="css/variables.css">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <div id="site-header"></div>
-  <section class="hero">
-    <div class="container hero-inner">
-      <p class="eyebrow">Cars · Scooties · Bikes</p>
-      <h1>Pick. Ride. <span>Explore.</span></h1>
-      <p class="hero-text">Rent a car, scooty or bike by the day or by the hour. Simple prices, no booking forms, just a quick message.</p>
-      <div class="hero-actions">
-        <a class="btn" data-whatsapp href="#" target="_blank" rel="noopener">Chat on WhatsApp</a>
-        <a class="btn btn-outline" data-call href="#">Call us</a>
-      </div>
+  
+<section class="hero" id="hero">
+
+  <!-- Highway background -->
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+
+  <!-- Mouse-following light -->
+  <div class="cursor-glow"></div>
+
+  <!-- Hero text -->
+  <div class="hero-content">
+
+    <p class="hero-tag">
+      CARS · SCOOTIES · BIKES
+    </p>
+
+   <h1>
+  PICK. RIDE.
+  <span>EXPLORE.</span>
+</h1>
+
+    <p class="hero-text">
+     Choose your ride, message us and hit the road. Simple prices, no booking forms.
+    </p>
+
+    <div class="hero-actions">
+
+      <a href="#fleet" class="btn">
+        Explore Fleet →
+      </a>
+
+      <a href="#" class="btn btn-outline"
+         data-whatsapp target="_blank"
+         rel="noopener">
+        Chat on WhatsApp
+      </a>
+
     </div>
-  </section>
-  <section class="section container">
+
+  </div>
+
+  <!-- Animated vehicles -->
+  <div class="vehicle-scene">
+
+  <img src="images/hero/car.webp" class="vehicle car" alt="Rental car" width="700" height="400" decoding="async">
+<img src="images/hero/bike.webp" class="vehicle bike" alt="Rental motorcycle" width="400" height="300" loading="lazy" decoding="async">
+  </div>
+
+  <!-- Bottom interaction hint -->
+  <div class="hero-bottom">
+    <span>◎</span>
+    MOVE YOUR CURSOR TO EXPLORE
+  </div>
+
+</section>
+
+  <section class="section container" id="fleet">
     <h2>Featured vehicles</h2>
     <div id="vehicle-grid" class="grid" data-limit="3"></div>
     <p style="margin-top:24px"><a class="btn" href="fleet.html">See full fleet</a></p>
@@ -39,7 +93,8 @@
   <dialog id="panel"><div class="panel-inner"></div></dialog>
   <div id="site-footer"></div>
   <script src="js/config.js"></script>
-  <script src="js/layout.js"></script>
-  <script src="js/fleet.js"></script>
+<script src="js/layout.js"></script>
+<script src="js/fleet.js"></script>
+<script src="js/hero.js"></script>
 </body>
 </html>
