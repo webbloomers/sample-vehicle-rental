@@ -854,3 +854,14 @@ dialog { margin: auto; }
 @media (max-width: 700px) {
   .hero-bg { background-image: url("../images/hero/highway-small.webp"), linear-gradient(135deg, #141414, #2a2a2a); }
 }
+.hero { position: relative !important; overflow: hidden !important; }
+.hero-bg { position: absolute !important; inset: 0 !important; overflow: hidden !important; z-index: 0 !important; }
+.hero-bg img { position: absolute !important; top: 0; left: 0; width: 100% !important; height: 100% !important; max-width: none; object-fit: cover !important; display: block; }
+html, body { overflow-x: hidden; }
+.hero { isolation: isolate; }
+.hero-bg { z-index: 0 !important; }
+.hero-overlay { position: absolute !important; inset: 0; z-index: 1 !important; }
+.cursor-glow { z-index: 2 !important; }
+.vehicle-scene { z-index: 3 !important; }
+.hero-content { position: relative !important; z-index: 5 !important; }
+.hero-bottom { z-index: 5 !important; }
