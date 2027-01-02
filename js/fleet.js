@@ -1,5 +1,5 @@
 const F = {id:"id", name:"name", type:"type", day:"price_per_day", hour:"price_per_hour",
-  deposit:"deposit", km:"km_limit", img:"image_1", desc:"short_desc", avail:"available"};
+  deposit:"deposit", km:"km_limit_per_hour", img:"image", desc:"short_desc", avail:"available"};
 const DATA_URL = "data/vehicles.json", IMG_DIR = "images/";
 
 const on = v => v === undefined || !["false","no","0","","null"].includes(String(v).trim().toLowerCase());
@@ -15,7 +15,7 @@ function card(v, i) {
       <span class="tag">${v[F.type]}</span>
       <h3>${v[F.name]}</h3>
       <p class="price"><strong>${money(v[F.day])}</strong>/day${has(v[F.hour]) ? ` · ${money(v[F.hour])}/hr` : ""}</p>
-      ${has(v[F.deposit]) || has(v[F.km]) ? `<p class="meta">${has(v[F.deposit]) ? "Deposit " + money(v[F.deposit]) : ""} ${has(v[F.km]) ? "· " + v[F.km] : ""}</p>` : ""}
+      ${has(v[F.deposit]) || has(v[F.km]) ? `<p class="meta">${has(v[F.deposit]) ? "Deposit " + money(v[F.deposit]) : ""} ${has(v[F.km]) ? "· " + v[F.km] + " km/hr" : ""}</p>` : ""}
       <button class="btn">View details</button>
     </div></article>`;
 }
@@ -35,8 +35,8 @@ function openPanel(v) {
     <span class="tag">${v[F.type]}</span>
     <h2>${v[F.name]}</h2>
     <p>${v[F.desc] || ""}</p>
-    <ul class="specs">${[["Per day",F.day,1],["Per hour",F.hour,1],["Deposit",F.deposit,1],["Km limit",F.km,0],["Seats","seats",0]]
-      .filter(s => has(v[s[1]])).map(s => `<li><span>${s[0]}</span><strong>${s[2] ? money(v[s[1]]) : v[s[1]]}</strong></li>`).join("")}</ul>
+       <ul class="specs">${[["Per day",F.day,1],["Per hour",F.hour,1],["Deposit",F.deposit,1],["Km limit",F.km,2],["Seats","seats",0],["Transmission","transmission",0],["Fuel","fuel",0],["Boot space","boot_space_l",3]]
+      .filter(s => has(v[s[1]])).map(s => `<li><span>${s[0]}</span><strong>${s[2] === 1 ? money(v[s[1]]) : s[2] === 2 ? v[s[1]] + " km/hr" : s[2] === 3 ? v[s[1]] + " L" : v[s[1]]}</strong></li>`).join("")}</ul>
     <div class="hero-actions">
       <a class="btn" target="_blank" rel="noopener" href="https://wa.me/${s.whatsapp}?text=${encodeURIComponent(msg)}">Chat on WhatsApp</a>
       <a class="btn btn-dark" href="tel:${s.phone}">Call us</a>
@@ -48,7 +48,7 @@ async function init() {
   if (!grid) return;
   try {
     const d = await (await fetch(DATA_URL)).json();
-    all = (Array.isArray(d) ? d : d.vehicles).filter(v => on(v[F.avail]));
+       all = (Array.isArray(d) ? d : d.vehicles).filter(v => has(v[F.name]) && on(v[F.avail]));
   } catch (e) { grid.innerHTML = "<p>Could not load vehicles.</p>"; return; }
   const fb = document.getElementById("filters");
   if (fb) {
